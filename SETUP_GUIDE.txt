@@ -1,0 +1,38 @@
+JTV GHANA — SETUP GUIDE
+
+FILES
+index.html = website pages
+styles.css = white-and-green design
+app.js = public video gallery, admin login and upload code
+config.js = your Supabase connection settings
+assets/jtv-ghana-logo.jpeg = your supplied logo
+supabase-setup.sql = database, public video bucket and access policies
+
+1. SUPABASE SETUP
+- Create a free project at https://supabase.com/
+- In Authentication → Users, create your administrator user.
+- Copy that user's UUID.
+- Open SQL Editor. In supabase-setup.sql replace ADMIN_USER_UUID_HERE with the UUID, then run the SQL.
+- Open Project Settings → API. Copy Project URL and anon/public key.
+- Put those two values into config.js. Never put the service_role/secret key in browser code.
+
+2. PUBLISH ON GITHUB PAGES
+- Create/sign in at https://github.com/
+- Create a public repository named jtv-ghana.
+- Upload all files and folders in this package, keeping the assets folder.
+- Go to repository Settings → Pages.
+- Choose Deploy from a branch, branch main, folder /(root), then Save.
+- Your site address will look like https://YOUR-USERNAME.github.io/jtv-ghana/
+
+3. UPLOAD
+- Open the published site and scroll to Admin video upload.
+- Sign in with your Supabase administrator email and password.
+- Enter title, description, select a video, then tap UPLOAD AND PUBLISH.
+- The video will appear in the public gallery.
+
+IMPORTANT
+- This starter supports files up to 100 MB in the browser. Large files need resumable uploads.
+- Public bucket URLs are accessible to anyone who has the URL. Do not upload private content.
+- Free storage and bandwidth are limited; check current Supabase quotas.
+- The browser app uses only the anon/public key. Never expose service_role keys.
+- Replace the sample contact details/content and add your own video thumbnails as your site grows.
